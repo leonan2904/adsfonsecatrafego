@@ -37,9 +37,6 @@
       .wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
       section{scroll-margin-top:84px}
 
-      .notice-bar{background:var(--amber-bg);color:var(--amber-ink);text-align:center;font-size:.88rem;font-weight:800;padding:.65rem 1rem;border-bottom:2px solid #e6c200}
-      @media (prefers-color-scheme: dark){.notice-bar{background:#4a3a08;color:#ffe58a;border-bottom-color:#8a6d1a}}
-
       .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
       .site-header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 28px rgba(18,18,20,.08)}
       .header-in{display:flex;align-items:center;gap:.8rem;padding:.6rem 0}
@@ -149,9 +146,6 @@
       .final-cta img{width:72px;height:72px;border-radius:20%;margin:0 auto 1.2rem}
       .final-cta h2{color:#faf8f5;font-size:clamp(1.55rem,5vw,2.3rem);font-weight:800;max-width:36rem;margin-inline:auto}
       .final-cta p{color:#ede8e2;margin:.9rem auto 1.7rem;max-width:32rem;font-size:1.02rem}
-      .wa-status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.84rem;font-weight:700;color:#ffd98a;background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.35);padding:.5rem .9rem;border-radius:999px}
-      .wa-status i{width:8px;height:8px;border-radius:50%;background:#ffbe3c;flex:none}
-
       footer{padding:1.8rem 0 calc(1.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
       .footer-in{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
       .footer-brand{display:flex;align-items:center;gap:.55rem;font-family:"Sora";font-weight:800}
@@ -181,21 +175,9 @@
       }
       @media (max-width:480px){.site-header .btn-sm{padding:.5rem .75rem;font-size:.83rem}.brand img{width:36px;height:36px}}
 
-      .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,12,.66);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:1rem}
-      .modal-backdrop.open{display:flex}
-      @media (min-width:640px){.modal-backdrop{align-items:center}}
-      .modal{background:var(--surface);color:var(--ink);border-radius:20px;max-width:480px;width:100%;padding:1.6rem 1.4rem;box-shadow:var(--shadow);padding-bottom:calc(1.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-      .modal .modal-icon{width:50px;height:50px;border-radius:16px;background:var(--orange-soft);color:var(--orange-dark);display:grid;place-items:center;margin-bottom:.9rem}
-      @media (prefers-color-scheme: dark){.modal .modal-icon{color:var(--orange)}}
-      .modal .modal-icon svg{width:25px;height:25px}
-      .modal h3{font-size:1.2rem;font-weight:800;margin-bottom:.55rem}
-      .modal p{color:var(--muted);font-size:.95rem}
-      .modal-actions{display:grid;gap:.6rem;margin-top:1.3rem}
     </style>
   </head>
   <body>
-    <div class="notice-bar" id="wa-notice">Nosso WhatsApp novo está sendo ativado. Em instantes, os botões desta página vão abrir a conversa direto.</div>
-
     <header class="site-header" id="topo">
       <div class="wrap header-in">
         <a class="brand" href="#topo" aria-label="Fonseca Ads — início">
@@ -362,9 +344,6 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
             Chamar a Fonseca Ads no WhatsApp
           </button>
-          <div>
-            <span class="wa-status" id="wa-status"><i></i> WhatsApp novo sendo ativado — este botão abre a conversa assim que ele entrar no ar.</span>
-          </div>
         </div>
       </section>
     </main>
@@ -392,64 +371,20 @@
       <span>Falar no WhatsApp</span>
     </button>
 
-    <div class="modal-backdrop" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" hidden>
-      <div class="modal">
-        <span class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
-        <h3 id="wa-modal-title">Nosso WhatsApp está sendo ativado</h3>
-        <p>Estamos trocando para um número novo. Assim que ele entrar no ar, <strong>todos os botões desta página</strong> vão abrir a conversa direto no WhatsApp. Volte em instantes para falar com a gente.</p>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-teal btn-block" id="wa-modal-close">Entendi, voltar para a página</button>
-        </div>
-      </div>
-    </div>
-
     <script>
-      /* CONFIGURAÇÃO DO WHATSAPP — cole aqui o novo número (DDI 55 + DDD + número) quando ele for definido. */
-      var WHATSAPP_NUMBER = "";
-      var WHATSAPP_DEFAULT_MSG = "Olá! Vi a página da Fonseca Ads e quero saber o investimento e as condições do teste de 30 dias para a minha loja.";
-
-      var modal = document.getElementById("wa-modal");
-      var modalClose = document.getElementById("wa-modal-close");
-      var lastFocus = null;
+      var WHATSAPP_NUMBER = "5532984878521";
+      var WHATSAPP_DEFAULT_MSG = "Olá! Quero saber mais sobre o teste de 30 dias para minha loja de móveis/eletros.";
 
       function waLink(message) {
         return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message || WHATSAPP_DEFAULT_MSG);
       }
-      function openModal() {
-        lastFocus = document.activeElement;
-        modal.hidden = false;
-        requestAnimationFrame(function () { modal.classList.add("open"); });
-        modalClose.focus();
-        document.body.style.overflow = "hidden";
-      }
-      function closeModal() {
-        modal.classList.remove("open");
-        modal.hidden = true;
-        document.body.style.overflow = "";
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-      }
       function goWhatsApp() {
-        if (WHATSAPP_NUMBER && WHATSAPP_NUMBER.replace(/\D/g, "").length >= 12) {
-          window.open(waLink(), "_blank", "noopener");
-        } else {
-          openModal();
-        }
-      }
-      if (WHATSAPP_NUMBER) {
-        var status = document.getElementById("wa-status");
-        if (status) status.style.display = "none";
-        var notice = document.getElementById("wa-notice");
-        if (notice) notice.style.display = "none";
+        window.open(waLink(), "_blank", "noopener");
       }
       var ctas = document.querySelectorAll(".wa-cta");
       for (var i = 0; i < ctas.length; i++) {
         ctas[i].addEventListener("click", function () { goWhatsApp(); });
       }
-      modalClose.addEventListener("click", closeModal);
-      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !modal.hidden) closeModal();
-      });
 
       var header = document.querySelector(".site-header");
       function onScroll() { header.classList.toggle("scrolled", window.scrollY > 8); }
